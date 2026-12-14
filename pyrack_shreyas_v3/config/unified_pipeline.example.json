@@ -1,0 +1,14 @@
+{
+  "source": "input/construction_site_video_testing_1.mp4",
+  "camera_id": "warehouse_entrance_01",
+  "shelves": "phase456/shelves.example.json",
+  "shelf_camera": "default",
+  "trigger_config": "phase456/config.example.json",
+  "pose_model": "models/rtmpose/rtmpose-m.onnx",
+  "device": "cuda",
+  "detection_threshold": 0.3,
+  "process_fps": 5,
+  "events_dir": "D:/PyrackOutputs/events",
+  "pre_trigger_seconds": 5.0,
+  "post_trigger_seconds": 5.0
+}

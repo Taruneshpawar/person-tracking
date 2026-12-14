@@ -1,0 +1,8 @@
+torch
+torchvision
+torchaudio
+rfdetr
+supervision
+torchreid
+opencv-python
+numpy

@@ -1,0 +1,10 @@
+# The MNNIT checkpoint was trained with Transformers 5.22.0. Keep inference
+# exactly on that release: newer/older VideoMAE attention-bias key layouts can
+# silently initialize weights and invalidate predictions.
+# Keep torch installation separate because CPU and NVIDIA CUDA wheels differ.
+transformers==5.22.0
+opencv-python>=4.8
+numpy>=1.26
+safetensors>=0.4
+Pillow>=10
+

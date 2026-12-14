@@ -1,0 +1,4 @@
+{
+  "device": "cpu",
+  "transformers": "5.22.0"
+}

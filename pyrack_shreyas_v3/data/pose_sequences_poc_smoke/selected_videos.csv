@@ -1,0 +1,7 @@
+sequence_id,split,file_name,class_id,class_name,path,exists,size_bytes,label
+0,train,Walking_(65).mp4,7,Walking,C:\VIT COLLEGE\pyrack_shreyas\video_dataset\dataset-video-split\train\Walking_(65).mp4,True,3232831,normal
+1,train,Standing_Still_(64).mp4,10,Standing_Still,C:\VIT COLLEGE\pyrack_shreyas\video_dataset\dataset-video-split\train\Standing_Still_(64).mp4,True,2927281,normal
+2,train,Sitting_(50).mp4,11,Sitting,C:\VIT COLLEGE\pyrack_shreyas\video_dataset\dataset-video-split\train\Sitting_(50).mp4,True,3249079,normal
+3,train,Walking_While_Using_Phone_(63).mp4,8,Walking_While_Using_Phone,C:\VIT COLLEGE\pyrack_shreyas\video_dataset\dataset-video-split\train\Walking_While_Using_Phone_(63).mp4,True,2785219,normal
+4,valid,Shoplifting044_x264.mp4,2,Shoplifting,C:\VIT COLLEGE\pyrack_shreyas\video_dataset\dataset-video-split\valid\Shoplifting044_x264.mp4,True,7039575,suspicious
+5,train,Stealing057_x264.mp4,1,Stealing,C:\VIT COLLEGE\pyrack_shreyas\video_dataset\dataset-video-split\train\Stealing057_x264.mp4,True,3390076,suspicious

@@ -1,0 +1,173 @@
+{
+  "model": "MCG-NJU/videomae-base",
+  "dataset": "/content/pyrack_videomae/data/videomae_retail/MNNIT_processed",
+  "device": "cuda",
+  "best_validation_f1": 0.8421052631578948,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7380671479872295,
+      "validation": {
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 18
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.667854263314179,
+      "validation": {
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "true_positive": 18,
+        "false_positive": 18,
+        "false_negative": 0
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.7641666723149163,
+      "validation": {
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "true_positive": 18,
+        "false_positive": 18,
+        "false_negative": 0
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7325599300009864,
+      "validation": {
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "true_positive": 18,
+        "false_positive": 18,
+        "false_negative": 0
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.7083933523723057,
+      "validation": {
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 18
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.6841686580862317,
+      "validation": {
+        "accuracy": 0.8333333134651184,
+        "precision": 0.8,
+        "recall": 0.8888888888888888,
+        "f1": 0.8421052631578948,
+        "true_positive": 16,
+        "false_positive": 4,
+        "false_negative": 2
+      }
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.6700837441853115,
+      "validation": {
+        "accuracy": 0.6944444179534912,
+        "precision": 0.7692307692307693,
+        "recall": 0.5555555555555556,
+        "f1": 0.6451612903225806,
+        "true_positive": 10,
+        "false_positive": 3,
+        "false_negative": 8
+      }
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.6433647881661143,
+      "validation": {
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "true_positive": 18,
+        "false_positive": 18,
+        "false_negative": 0
+      }
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.640907061951501,
+      "validation": {
+        "accuracy": 0.5555555820465088,
+        "precision": 1.0,
+        "recall": 0.1111111111111111,
+        "f1": 0.19999999999999998,
+        "true_positive": 2,
+        "false_positive": 0,
+        "false_negative": 16
+      }
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.5310262468244348,
+      "validation": {
+        "accuracy": 0.5833333134651184,
+        "precision": 0.5882352941176471,
+        "recall": 0.5555555555555556,
+        "f1": 0.5714285714285715,
+        "true_positive": 10,
+        "false_positive": 7,
+        "false_negative": 8
+      }
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.569603077002934,
+      "validation": {
+        "accuracy": 0.7222222089767456,
+        "precision": 0.7222222222222222,
+        "recall": 0.7222222222222222,
+        "f1": 0.7222222222222222,
+        "true_positive": 13,
+        "false_positive": 5,
+        "false_negative": 5
+      }
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.5763845433081899,
+      "validation": {
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "true_positive": 18,
+        "false_positive": 18,
+        "false_negative": 0
+      }
+    }
+  ],
+  "test": {
+    "accuracy": 0.7297297120094299,
+    "precision": 0.6666666666666666,
+    "recall": 0.9473684210526315,
+    "f1": 0.782608695652174,
+    "true_positive": 18,
+    "false_positive": 9,
+    "false_negative": 1
+  }
+}

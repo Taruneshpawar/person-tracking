@@ -1,0 +1,55 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+outputs/
+*.npy
+
+# Keep local datasets and model caches out of source control.
+pose_dataset/
+checkpoints/
+
+# Real video dataset and generated POC data.
+video_dataset/
+/data/pose_sequences_poc/
+*.npz
+
+# Local environments and Python build artifacts.
+.venv/
+venv/
+env/
+.conda/
+build/
+dist/
+*.egg-info/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+
+# Model caches, weights, experiment outputs, and logs.
+.cache/
+*.pth
+*.pt
+*.onnx
+*.engine
+*.safetensors
+runs/
+wandb/
+*.log
+
+# Machine-local credentials and settings.
+.env
+.env.*
+!.env.example
+!.env.sample
+.vscode/
+.idea/
+
+# OS metadata and temporary Office files.
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*

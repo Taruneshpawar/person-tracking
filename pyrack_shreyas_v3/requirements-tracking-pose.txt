@@ -1,0 +1,35 @@
+# Verified compatibility target for the tracking + RTMPose integration on Windows x64.
+# Install Torch first from the CUDA index, then install this file.
+numpy==1.26.4
+opencv-python==4.11.0.86
+# Provides CPU fallback and CUDAExecutionProvider for the ONNX RTMPose wrapper.
+onnxruntime-gpu>=1.17,<1.22
+torch==2.1.0
+torchvision==0.16.0
+mmengine==0.10.5
+mmcv==2.1.0
+mmdet==3.2.0
+mmpose==1.3.2
+rfdetr
+supervision
+torchreid
+xtcocotools==1.14.3
+pycocotools==2.0.11
+scipy==1.15.3
+chumpy==0.70
+json-tricks==3.17.3
+munkres==1.1.4
+matplotlib
+Pillow
+shapely
+six
+terminaltables
+tqdm
+addict
+packaging
+PyYAML
+rich
+termcolor
+yapf
+regex; sys_platform == "win32"
+setuptools==80.10.2

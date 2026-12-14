@@ -1,0 +1,11 @@
+{
+  "cameras": {
+    "default": {
+      "frame_size": [640, 480],
+      "shelves": [
+        {"shelf_id": "shelf_A", "polygon": [[20, 100], [170, 100], [170, 300], [20, 300]]},
+        {"shelf_id": "shelf_B", "polygon": [[470, 100], [620, 100], [620, 300], [470, 300]]}
+      ]
+    }
+  }
+}

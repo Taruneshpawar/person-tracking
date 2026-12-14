@@ -1,0 +1,302 @@
+Pyrack CCTV Concealment Detection - Next Developer Handoff
+===========================================================
+
+Purpose
+-------
+The current project is a working first-stage CCTV event-proposal pipeline.
+It detects and tracks people, estimates their pose, detects a strict
+shelf-to-body trajectory, and saves a 10-second candidate event clip.
+
+The next task is NOT to replace this pipeline. Integrate VideoMAE as a
+second-level temporal verifier for the saved event clips:
+
+    strict pose trigger -> 10-second event MP4 -> VideoMAE
+                         -> normal/concealment probability
+                         -> final suspicion score -> human review
+
+
+Current pipeline: completed work
+--------------------------------
+
+    CCTV/video/webcam/RTSP input
+      -> RF-DETR person detection
+      -> ByteTrack association + OSNet Re-ID stable person_id
+      -> RTMPose COCO-17 pose for every tracked person
+      -> calibrated shelf-zone and wrist/body trajectory analysis
+      -> strict suspicious-movement trigger
+      -> five-second rolling pre-buffer
+      -> five-second post-trigger recording
+      -> raw event MP4 + JSON metadata
+
+The current trigger is a proposal gate only. It does NOT prove that an item
+was stolen or concealed. It detects this ordered movement:
+
+    wrist enters configured shelf
+      -> wrist exits shelf
+      -> wrist approaches waist or torso
+      -> wrist remains near the target for configured persistence
+      -> one trigger event
+
+It should not trigger from body proximity alone, ordinary walking, a hand held
+near a shelf, or head/scratching-like movement.
+
+
+Important project files
+-----------------------
+
+run_pipeline.py
+    Main runtime entry point. Calls tracking, pose, trigger, event recording,
+    telemetry, and optional annotated output video.
+
+../person tracking/person_tracking_reid.py
+    RF-DETR person detector, ByteTrack, and OSNet Re-ID. This sibling folder
+    is required; do not remove or relocate it without updating TRACKER_DIR in
+    run_pipeline.py.
+
+pose_anomaly_poc/rtmpose_infer.py
+    ONNX Runtime RTMPose-M wrapper. Top-down inference uses each tracked bbox.
+
+models/rtmpose/rtmpose-m.onnx
+    Required RTMPose model file.
+
+phase456/phase4_pose.py
+    Converts tracked bbox + RTMPose output to the valid Phase 4 pose contract.
+
+phase456/phase5_movement.py
+    Calculates wrist distances, motion, shelf-entry/exit events, and body
+    references.
+
+phase456/phase6_trigger.py
+    Strict shelf-to-body rule trigger. Keep its trigger as the proposal gate.
+
+phase456/event_recorder.py
+    Five-second pre-buffer and five-second post-trigger event recorder.
+
+phase456/configure_shelves.py
+    Shelf calibration utility. Supports easier --rectangles mode.
+
+phase456/shelves.video_2_rectangles_v2.json
+    Example calibrated shelf configuration for video_2 at 1280x720 only.
+    Do not reuse on a camera/view with another geometry or resolution.
+
+requirements-tracking-pose.txt
+    Dependency reference. The current verified local runtime is Python 3.12;
+    production deployment should use a version-pinned virtual/Conda environment.
+
+docs/UNIFIED_PIPELINE.md
+    Operational runner documentation.
+
+docs/FUTURE_WORK_CONTEXT.md
+    Broader architecture, limitations, and future roadmap.
+
+
+Running the existing first-stage pipeline
+-----------------------------------------
+
+The working local interpreter is:
+
+    C:\Users\LOQ\AppData\Local\Programs\Python\Python312\python.exe
+
+Example command at five analysis frames per second:
+
+    $py = "C:\Users\LOQ\AppData\Local\Programs\Python\Python312\python.exe"
+    & $py run_pipeline.py --source "input\Trigger_pipeline_testing_video-2.mp4" --camera-id video_2 --shelves phase456/shelves.video_2_rectangles_v2.json --shelf-camera video_2 --process-fps 5 --events-dir D:\PyrackOutputs\events_5fps --output-jsonl D:\PyrackOutputs\final_telemetry.jsonl --output-video D:\PyrackOutputs\final_suspicious_behaviour_demo.mp4 --device cpu
+
+For each fixed CCTV camera, create shelf zones once:
+
+    & $py -m phase456.configure_shelves --source "CAMERA_OR_VIDEO" --output phase456/shelves.camera_01.json --camera camera_01 --rectangles
+
+Rectangle calibration procedure:
+1. Click top-left and bottom-right corners of one product shelf face.
+2. Press N to commit that shelf.
+3. Repeat for each shelf.
+4. Press S to save.
+
+Shelf zones must include only product-access areas. Do not include the walking
+aisle or the person's normal standing area. Recalibrate if camera placement,
+view, crop, resolution, or shelf layout changes.
+
+
+Current output contract
+-----------------------
+
+Annotated session video:
+    Shows shelf zones, stable ID, COCO-17 skeleton, MONITORING state, and a
+    persistent red "SUSPICIOUS BEHAVIOUR DETECTED" overlay after a trigger.
+
+Telemetry JSONL:
+    One JSON row per processed person/frame. Key fields:
+
+    camera_id
+    frame_number
+    timestamp_sec
+    person_id
+    bbox
+    tracking_confidence
+    pose_valid
+    valid_joint_count
+    trigger
+    trigger_score
+    trigger_reasons
+    trajectory_state
+    trigger_rising_edge
+    event_id
+
+Event directory layout:
+
+    events/
+      <camera_id>/
+        person_<person_id>/
+          <event_id>.mp4
+          <event_id>.json
+
+The MP4 uses raw source frames, not annotations. This is intentional: VideoMAE
+should receive the clearest original imagery. The session output MP4 is for
+operator/demo review.
+
+Event JSON includes:
+
+    event_id
+    camera_id
+    person_id
+    source
+    trigger_timestamp_sec
+    clip_start_timestamp_sec
+    requested_clip_end_timestamp_sec
+    clip_end_timestamp_sec
+    pre_trigger_seconds
+    post_trigger_seconds
+    fps
+    frame_count
+    trigger_score
+    trigger_reasons
+    tracking_confidence
+    trigger_bbox
+    trajectory_state
+    status
+    video_path
+
+The normal complete event clip is approximately 10 seconds. If the source ends
+before post-trigger recording completes, metadata status is "source_ended".
+Do not treat shortened clips as equivalent to a full event clip.
+
+
+VideoMAE integration requirements
+---------------------------------
+
+1. Input
+   Read completed event JSON files. Process only events with:
+
+       status == "complete"
+
+   Read video_path from metadata. Do not run VideoMAE continuously on full
+   CCTV video in the first integration; the pose trigger is the compute-saving
+   candidate generator.
+
+2. Preprocessing
+   Use a fixed number of uniformly sampled frames from each approximately
+   10-second clip. Prefer a person-centred crop based on tracker bboxes when
+   available across the clip. If a robust crop implementation is not ready,
+   begin with the complete event frame, but document this limitation.
+
+3. Labels and dataset
+   Define event-level labels clearly:
+
+       normal
+       concealment
+       optional: uncertain
+
+   Collect real or carefully staged retail/CCTV clips for:
+
+       Positive: item -> pocket, bag, waistband, under shirt/jacket
+       Negative: inspect item, return item, trolley/basket, scratch head,
+                 clothing adjustment, normal walking, person occlusion
+
+   Split train/validation/test by original source video and preferably camera.
+   Never allow overlapping clips from one source video in different splits.
+
+4. VideoMAE result contract
+   Do not overwrite the original event JSON. Add a nested VideoMAE result,
+   either by safely updating the same file or by writing a linked result file.
+   Minimum required fields:
+
+       "videomae": {
+         "model_name": "...",
+         "model_version": "...",
+         "input_frames": 16,
+         "concealment_probability": 0.0,
+         "normal_probability": 0.0,
+         "prediction": "normal|concealment",
+         "inference_timestamp_utc": "..."
+       }
+
+   Preserve pose trigger fields unchanged so every final decision remains
+   explainable.
+
+5. Fusion
+   Begin with a simple auditable policy, not an uncalibrated complex formula:
+
+       final_score = fusion(trigger_score, concealment_probability,
+                            tracking_confidence, pose_validity)
+
+   Example pilot policy: send to review only if the strict pose trigger exists,
+   pose/tracking quality is acceptable, and VideoMAE concealment probability
+   passes a threshold chosen on a held-out validation set.
+
+   Store component scores and threshold versions. Do not retain only a final
+   "theft" label.
+
+6. Human review
+   Final system wording should remain:
+
+       "AI-assisted suspicious concealment event for human verification"
+
+   A reviewer should be able to mark an event confirmed, dismissed, or
+   uncertain. Those labels should be saved for later VideoMAE/rule improvement.
+
+
+Validation requirements before claiming accuracy
+------------------------------------------------
+
+Do not claim shoplifting-detection accuracy from one or a few demonstration
+videos. Report event-level metrics on held-out labelled footage:
+
+    precision
+    recall
+    F1
+    false alerts per hour
+    missed concealments
+    time from action to alert
+
+Test across different people, bags, clothing, light levels, occlusions, shelf
+layouts, and cameras. The existing trigger detects a shelf-to-body motion; it
+does not see an item entering a bag and cannot independently prove theft.
+
+
+Known limits and guardrails
+---------------------------
+
+- Stable person IDs are best-effort, especially after long occlusions.
+- Shelf zones are per fixed camera and must be recalibrated after geometry
+  changes.
+- Five FPS is the current mentor-requested analysis rate. It lowers compute
+  and creates about 50 frames per 10-second event; it can miss very fast hand
+  motions. Use a higher process FPS if validation shows misses.
+- Current trigger detects waist/torso movement after shelf interaction; bag,
+  under-clothing, or low-held-item cases require VideoMAE and perhaps later
+  bag/hand-object interaction work.
+- Keep the current pose trigger as a candidate gate. Do not call its output a
+  confirmed concealment result.
+
+
+Recommended next implementation sequence
+-----------------------------------------
+
+1. Gather and label candidate event clips from the existing pipeline.
+2. Implement VideoMAE inference over completed event clips.
+3. Persist VideoMAE predictions in event metadata.
+4. Evaluate VideoMAE on held-out event clips.
+5. Implement a calibrated pose + VideoMAE fusion decision.
+6. Send high-score events to a dashboard/API for human verification.
+7. Use reviewed events to expand data and improve calibration/model quality.
+

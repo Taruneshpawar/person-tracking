@@ -1,0 +1,7 @@
+Looking in indexes: https://download.pytorch.org/whl/cu121
+Collecting torch==2.1.0
+  Downloading torch-2.1.0%2Bcu121-cp310-cp310-win_amd64.whl (2473.9 MB)
+  Resuming download torch-2.1.0%2Bcu121-cp310-cp310-win_amd64.whl (360.7 MB/2473.9 MB)
+  Resuming download torch-2.1.0%2Bcu121-cp310-cp310-win_amd64.whl (360.7 MB/2473.9 MB)
+  Resuming download torch-2.1.0%2Bcu121-cp310-cp310-win_amd64.whl (360.7 MB/2473.9 MB)
+  Resuming download torch-2.1.0%2Bcu121-cp310-cp310-win_amd64.whl (388.8 MB/2473.9 MB)

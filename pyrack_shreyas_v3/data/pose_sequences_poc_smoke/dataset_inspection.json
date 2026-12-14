@@ -1,0 +1,314 @@
+{
+  "dataset_root": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split",
+  "structure": {
+    "lable.txt": {
+      "type": "file",
+      "size_bytes": 346
+    },
+    "test": {
+      "type": "directory",
+      "files": 200,
+      "dirs": 0
+    },
+    "test.txt": {
+      "type": "file",
+      "size_bytes": 5531
+    },
+    "train": {
+      "type": "directory",
+      "files": 940,
+      "dirs": 0
+    },
+    "train.txt": {
+      "type": "file",
+      "size_bytes": 24508
+    },
+    "valid": {
+      "type": "directory",
+      "files": 194,
+      "dirs": 0
+    },
+    "valid.txt": {
+      "type": "file",
+      "size_bytes": 5105
+    }
+  },
+  "classes": [
+    "Abuse",
+    "Arrest",
+    "Arson",
+    "Assault",
+    "Burglary",
+    "Clapping",
+    "Explosion",
+    "Fighting",
+    "Meet_and_Split",
+    "Normal",
+    "Roadaccidents",
+    "Robbery",
+    "Shooting",
+    "Shoplifting",
+    "Sitting",
+    "Standing_Still",
+    "Stealing",
+    "Vandalism",
+    "Walking",
+    "Walking_While_Reading_Book",
+    "Walking_While_Using_Phone"
+  ],
+  "class_counts": {
+    "Abuse": 50,
+    "Arrest": 50,
+    "Arson": 50,
+    "Assault": 50,
+    "Burglary": 53,
+    "Clapping": 60,
+    "Explosion": 50,
+    "Fighting": 50,
+    "Meet_and_Split": 60,
+    "Normal": 186,
+    "Roadaccidents": 60,
+    "Robbery": 60,
+    "Shooting": 50,
+    "Shoplifting": 50,
+    "Sitting": 62,
+    "Standing_Still": 62,
+    "Stealing": 97,
+    "Vandalism": 50,
+    "Walking": 62,
+    "Walking_While_Reading_Book": 62,
+    "Walking_While_Using_Phone": 60
+  },
+  "split_counts": {
+    "test": 200,
+    "train": 940,
+    "valid": 194
+  },
+  "extension_counts": {
+    ".mp4": 1334
+  },
+  "total_videos": 1334,
+  "total_size_bytes": 6493986339,
+  "total_size_gib": 6.047996076755226,
+  "missing_manifest_files": [],
+  "sample_video_probes": {
+    "Abuse": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Abuse001_x264.mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 320,
+      "height": 240,
+      "frame_count": 900,
+      "duration_sec": 30.0
+    },
+    "Arrest": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Arrest001_x264.mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 320,
+      "height": 240,
+      "frame_count": 900,
+      "duration_sec": 30.0
+    },
+    "Arson": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Arson001_x264.mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 320,
+      "height": 240,
+      "frame_count": 900,
+      "duration_sec": 30.0
+    },
+    "Assault": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Assault001_x264.mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 320,
+      "height": 240,
+      "frame_count": 900,
+      "duration_sec": 30.0
+    },
+    "Burglary": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Burglary002_x264.mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 320,
+      "height": 240,
+      "frame_count": 900,
+      "duration_sec": 30.0
+    },
+    "Clapping": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Clapping_(100).mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 1080,
+      "height": 1920,
+      "frame_count": 294,
+      "duration_sec": 9.8
+    },
+    "Explosion": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Explosion001_x264.mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 320,
+      "height": 240,
+      "frame_count": 635,
+      "duration_sec": 21.166666666666668
+    },
+    "Fighting": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Fighting002_x264.mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 320,
+      "height": 240,
+      "frame_count": 900,
+      "duration_sec": 30.0
+    },
+    "Meet_and_Split": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Meet_and_Split_(41).mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 1080,
+      "height": 1920,
+      "frame_count": 254,
+      "duration_sec": 8.466666666666667
+    },
+    "Normal": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Normal_Videos001_x264.mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 320,
+      "height": 240,
+      "frame_count": 544,
+      "duration_sec": 18.133333333333333
+    },
+    "Roadaccidents": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\RoadAccidents001_x264.mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 320,
+      "height": 240,
+      "frame_count": 900,
+      "duration_sec": 30.0
+    },
+    "Robbery": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Robbery001_x264.mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 320,
+      "height": 240,
+      "frame_count": 900,
+      "duration_sec": 30.0
+    },
+    "Shooting": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Shooting001_x264.mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 320,
+      "height": 240,
+      "frame_count": 253,
+      "duration_sec": 8.433333333333334
+    },
+    "Shoplifting": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Shoplifting001_x264.mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 320,
+      "height": 240,
+      "frame_count": 900,
+      "duration_sec": 30.0
+    },
+    "Sitting": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Sitting_(40).mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 1080,
+      "height": 1920,
+      "frame_count": 309,
+      "duration_sec": 10.3
+    },
+    "Standing_Still": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Standing_Still_(41).mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 1080,
+      "height": 1920,
+      "frame_count": 307,
+      "duration_sec": 10.233333333333333
+    },
+    "Stealing": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Stealing003_x264.mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 320,
+      "height": 240,
+      "frame_count": 900,
+      "duration_sec": 30.0
+    },
+    "Vandalism": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Vandalism001_x264.mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 320,
+      "height": 240,
+      "frame_count": 900,
+      "duration_sec": 30.0
+    },
+    "Walking": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Walking_(20).mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 1920,
+      "height": 1080,
+      "frame_count": 267,
+      "duration_sec": 8.9
+    },
+    "Walking_While_Reading_Book": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Walking_While_Reading_Book_(30).mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 1920,
+      "height": 1080,
+      "frame_count": 289,
+      "duration_sec": 9.633333333333333
+    },
+    "Walking_While_Using_Phone": {
+      "path": "C:\\VIT COLLEGE\\pyrack_shreyas\\video_dataset\\dataset-video-split\\train\\Walking_While_Using_Phone_(30).mp4",
+      "readable": true,
+      "fps": 30.0,
+      "width": 1080,
+      "height": 1920,
+      "frame_count": 306,
+      "duration_sec": 10.2
+    }
+  },
+  "unreadable_videos": [],
+  "categorization": {
+    "normal": [
+      "Clapping",
+      "Meet_and_Split",
+      "Normal",
+      "Sitting",
+      "Standing_Still",
+      "Walking",
+      "Walking_While_Reading_Book",
+      "Walking_While_Using_Phone"
+    ],
+    "suspicious": [
+      "Abuse",
+      "Arrest",
+      "Arson",
+      "Assault",
+      "Burglary",
+      "Explosion",
+      "Fighting",
+      "Roadaccidents",
+      "Robbery",
+      "Shooting",
+      "Shoplifting",
+      "Stealing",
+      "Vandalism"
+    ],
+    "unknown": []
+  }
+}

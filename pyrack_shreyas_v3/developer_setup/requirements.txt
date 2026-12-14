@@ -1,0 +1,44 @@
+# Active Phase 4-6 Windows x64 / Python 3.10 profile.
+# FIRST install torch/torchvision from the cu121 index, as README describes.
+# Their version guards below accept the already-installed +cu121 builds.
+--find-links https://download.openmmlab.com/mmcv/dist/cu121/torch2.1/index.html
+--only-binary=mmcv
+
+# Direct numerical, rendering and inference dependencies.
+numpy==1.26.4
+opencv-python==4.11.0.86
+torch==2.1.0
+torchvision==0.16.0
+mmengine==0.10.5
+mmcv==2.1.0
+mmdet==3.2.0
+mmpose==1.3.2
+
+# MMPose/MMDetection runtime dependencies; not legacy anomaly dependencies.
+# Pin compiled numeric/COCO dependencies to the working environment.
+scipy==1.15.3
+xtcocotools==1.14.3
+pycocotools==2.0.11
+chumpy==0.70
+json-tricks==3.17.3
+munkres==1.1.4
+matplotlib
+Pillow
+shapely
+six
+terminaltables
+tqdm
+
+# MMEngine/MMCV runtime utilities.
+addict
+packaging
+PyYAML
+rich
+termcolor
+yapf
+regex; sys_platform == "win32"
+
+# The pinned OpenMMLab stack still imports pkg_resources.
+setuptools==80.10.2
+# pip resolves remaining declared transitive dependencies normally.
+# No torchaudio, pytest, STG-NF, tracking, or training extras are required.

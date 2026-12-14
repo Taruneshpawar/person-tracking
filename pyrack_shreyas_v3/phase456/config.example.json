@@ -1,0 +1,18 @@
+{
+  "confidence_threshold": 0.3,
+  "min_valid_joints": 8,
+  "shelf_debounce_frames": 3,
+  "near_waist": 0.65,
+  "near_torso": 0.65,
+  "near_head": 0.45,
+  "direction_speed": 0.15,
+  "approach_frames": 2,
+  "min_approach": 0.15,
+  "persistence_frames": 5,
+  "persistence_seconds": 0.3,
+  "state_timeout": 4.0,
+  "cooldown_seconds": 3.0,
+  "max_gap_seconds": 0.75,
+  "person_ttl_seconds": 30.0,
+  "history_frames": 30
+}
